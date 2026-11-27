@@ -15,7 +15,11 @@ use std::{cell::{Cell, RefCell}, rc::Rc, time::Duration};
 
 pub(crate) fn review_scene(state: &mut State) {
     crate::scenes::library_scene(state);
-    state.library.documents[0].title = "Reading a place, not a wall of text".into();
+    let document = &mut state.library.documents[0];
+    document.title = "The Reader minimap".into();
+    document.source_url = Some(
+        "https://github.com/JSzesze/savit-offline/blob/main/fixtures/reader-minimap.md".into(),
+    );
     state.insert_source(
         "one".into(),
         "preview".into(),
@@ -34,13 +38,19 @@ pub(crate) fn review_scene(state: &mut State) {
     state.annotations.items = [
         (
             "map-first",
-            "Imagine returning to a saved essay a week after reading it.",
+            "Click a position on the minimap to jump straight there.",
             "yellow",
+            None,
         ),
-        ("map-last", "The document ends here.", "blue"),
+        (
+            "map-last",
+            "Hover over a highlight marker to read a preview of the passage.",
+            "blue",
+            Some("Preview the passage first, then jump to it when you’re ready to read more."),
+        ),
     ]
     .into_iter()
-    .map(|(id, quote, color)| {
+    .map(|(id, quote, color, note)| {
         let start = source.find(quote).unwrap();
         crate::client::Annotation {
             id: id.into(),
@@ -58,6 +68,16 @@ pub(crate) fn review_scene(state: &mut State) {
             },
             color: color.into(),
             revision: 1,
+            notes: note
+                .into_iter()
+                .map(|text| crate::client::AnnotationNote {
+                    id: "map-note".into(),
+                    client_id: "map-note".into(),
+                    text: text.into(),
+                    revision: 1,
+                    ..Default::default()
+                })
+                .collect(),
             ..Default::default()
         }
     })

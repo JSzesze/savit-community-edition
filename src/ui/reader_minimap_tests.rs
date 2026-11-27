@@ -227,7 +227,9 @@ fn reader_minimap_rail_grab_centers_the_loupe_inside_and_outside_the_visible_ran
     let track = element(&rt, "reader-minimap-track").rect;
     let bracket = element(&rt, "reader-minimap-viewport-bracket").rect;
     let ink = element(&rt, "minimap-ink").rect;
-    let x = ink[0] + ink[2] / 2.0;
+    // Use the rail beside the ink so a sample highlight cannot intercept the press.
+    let x = ink[0] + ink[2] + 2.0;
+    assert!(x < track[0] + track[2]);
     let inside = bracket[1] + bracket[3] * 0.7;
     let outside = track[1] + track[3] * 0.85;
     let center = |rt: &Runtime<State>| {
@@ -521,7 +523,7 @@ fn reader_minimap_matches_real_line_ends_and_separates_header_content_and_links(
     let short = rt
         .elements()
         .into_iter()
-        .find(|e| e.text.as_deref() == Some("Some paragraphs are short."))
+        .find(|e| e.text.as_deref() == Some("Drag the minimap to move through the document."))
         .unwrap();
     let actual = rt
         .text_range_anchor(&short.path, 0..short.text.as_ref().unwrap().len())
@@ -748,7 +750,7 @@ fn reader_minimap_highlights_preview_jump_and_scrub_without_editing_the_source()
         assert!(rt.find("minimap-highlight-context-preview").is_some());
         let excerpt = element(&rt, "minimap-highlight-context-text");
         assert!(excerpt.text.as_deref().is_some_and(|s| {
-            s.contains("Imagine returning to a saved essay a week after reading it.")
+            s.contains("Click a position on the minimap to jump straight there.")
         }));
         assert!(
             excerpt.rect[3] > 40.0 && excerpt.rect[2] <= 280.0,
@@ -776,6 +778,7 @@ fn reader_minimap_highlights_preview_jump_and_scrub_without_editing_the_source()
             "marker hit targets must preserve rail dragging"
         );
         let last = element(&rt, "minimap-highlight-hit-map-last").rect;
+        assert!(rt.find("minimap-note-map-last").is_some());
         rt.pointer_move(last[0] + 10.0, last[1] + 4.5);
         rt.frame(0.0);
         rt.frame(0.3);
@@ -785,7 +788,9 @@ fn reader_minimap_highlights_preview_jump_and_scrub_without_editing_the_source()
             element(&rt, "minimap-highlight-context-text")
                 .text
                 .as_deref()
-                .is_some_and(|s| s.contains("The document ends here."))
+                .is_some_and(|s| {
+                    s.contains("Hover over a highlight marker to read a preview of the passage.")
+                })
         );
         rt.pointer_move(column[0] + 80.0, 250.0);
         frames(&mut rt);

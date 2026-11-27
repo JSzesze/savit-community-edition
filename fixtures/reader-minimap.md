@@ -1,59 +1,36 @@
-# Reading a place, not a wall of text
+# The Reader minimap
 
-A useful overview lets you recognize where you are before you read a word.
+Use the minimap on the left side of the Reader to jump to another section, return to a highlight, or find a passage with a note. The thin bracket shows how much of the document you can see right now.
 
-## Start with the shape
+## Jump to a section
 
-An article has a beginning, a middle, and an end. Its title introduces the idea; the body develops it; references point beyond it. A map should preserve those relationships. The space between two sections matters just as much as the length of a paragraph, because that space is often what lets a reader recognize a place they have already visited.
+Click a position on the minimap to jump straight there. If you’re looking for a particular section, move the pointer down the map and look for its heading. Click when you find it to bring that part of the document into view.
 
-Some paragraphs are short.
+Drag the minimap to move through the document.
 
-Others need enough room to connect an observation to an example. Imagine returning to a saved essay a week after reading it. You may remember a small list beneath a heading, a quotation halfway down the page, or the compact table near the end. Those shapes give you landmarks even when you cannot remember the exact words. A faithful overview keeps the landmarks in the same order and at the same relative positions as the document.
+You can also drag the bracket to move the visible part of the page. This is useful when you want to skim several sections in order. Pause anywhere to read, then drag again. The bracket moves as you scroll normally, so you can glance at the map to see where you are.
 
-### A few distinct landmarks
+## Find highlights and notes
 
-- A short list item.
-- A longer item that wraps to another line and keeps the indentation of the list visible in the overview.
-- One final thought.
+Colored marks show where you’ve highlighted text. Each mark uses the color of its highlight. A dot beside a mark means that highlight has an attached note.
 
-> A map is useful when you can recognize the place it describes.
->
-> The shape of this quotation should remain different from the paragraphs around it.
+Click the mark to jump back to the highlighted passage. Open the Notebook to read or edit the attached note. In this sample, the blue highlight has a note you can find this way.
 
-## Leave room for the gaps
+## Preview a marked passage
 
-Whitespace is part of the document. A heading sits above its paragraph. A quotation has a little room around it. A code example may interrupt a page of prose with a compact, straight-edged block. Flattening those differences into equally spaced stripes removes the very information an overview is supposed to communicate.
+Hover over a highlight marker to read a preview of the passage. The preview includes nearby text for context, so you can tell whether you’ve found the passage you want. Move away to keep reading where you were, or click the marker to jump to it.
 
-The overview also needs to distinguish the document's header from its content. A title can span several lines. Metadata may fit on one. An overview card, cover image, or content control can occupy space above the first paragraph. Those elements belong on the map, but they should not be mistaken for the argument itself.
+Hovering over the minimap also widens its magnified view of the page. Use it to recognize the heading, image, or paragraph you’re looking for as you move through a long source.
 
-### A small example
+## Try it in this sample
 
-```rust
-fn reading_progress(offset: f32, maximum: f32) -> f32 {
-    if maximum <= 0.0 {
-        return 0.0;
-    }
-    (offset / maximum).clamp(0.0, 1.0)
-}
-```
+| To do this | Use the minimap this way |
+| --- | --- |
+| Jump to a different section | Hover to find the heading, then click. |
+| Skim several sections | Drag the map up or down. |
+| Preview a highlight | Hover over a colored marker. |
+| Find a note | Click a marker with a dot, then open the Notebook. |
 
-Notice the ragged right edge of the example: its lines do not all stop at the same place.
+Try hovering over the yellow mark near the top to see its passage preview. Then click the blue mark lower down to jump to the passage with an attached note.
 
-## Compare a few ways of finding your place
-
-| Landmark | What it tells you | Where it belongs |
-| --- | --- | --- |
-| Title and overview | The source you opened | Header |
-| Paragraphs and headings | The argument and its sections | Content |
-| Saved passages | Something you marked to revisit | At the original passage |
-| References | A path to other sources | Links |
-
-The outline of the visible viewport should move through this structure. Clicking in a distant section should take you there. Dragging should remain direct, with the document following your movement, and the percentage should help you judge how much remains.
-
-That percentage describes the scrollable page. The region under the pointer describes the kind of place you are visiting. Both are useful, but they answer different questions.
-
-## Follow the references
-
-The document ends here. The related links below it are a separate region, with their own spacing and line lengths. Expanding or collapsing that region should change the map to match the page you can actually scroll through.
-
-For more on readable documents, see W3C’s guides to [headings](https://www.w3.org/WAI/tutorials/page-structure/headings/), [tables](https://www.w3.org/WAI/tutorials/tables/), [text spacing](https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html), [reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html), and [link purpose](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html). The [CommonMark specification](https://spec.commonmark.org/) explains Markdown headings, lists, quotations, and links.
+See the [Savit Offline walkthrough](https://github.com/JSzesze/savit-offline#gallery-and-reader-walkthrough) to watch a minimap drag in the Reader.
