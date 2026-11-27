@@ -1,8 +1,8 @@
 # Savit Offline
 
-Savit Offline is the standalone Mac edition of Savit, our web and mobile app for saving articles, documents, and meeting recordings in one searchable library. It’s built with [Rune](https://github.com/anomalyco/rune) for power users and tinkerers who want to keep their library on their Mac. Highlight passages, add notes in the Reader, and find and revisit saved content offline. On supported Macs, on-device models can transcribe meetings and generate insights. No Savit account is required.
+Savit Offline is the open-source Mac edition of Savit, our web and mobile app for saving articles, documents, and meeting recordings in one searchable library. It’s built with [Rune](https://github.com/anomalyco/rune) for power users and tinkerers who want to keep their library on their Mac. Highlight passages, add notes in the Reader, and find and revisit saved content offline. On supported Macs, on-device models can transcribe meetings and generate insights. No Savit account is required.
 
-We chose the standalone Mac edition as the starting point for open-sourcing Savit. Publishing the full web and mobile codebase would first require separating account management and cloud services from the rest of the app.
+We open-sourced the standalone Mac app first because publishing the full web and mobile codebase would require separating account management and cloud services from the rest of the app.
 
 ![Savit Offline in Dark Mode showing saved articles, transcripts, notes, and recordings in the Gallery](docs/screenshots/gallery-dark.png)
 
@@ -59,3 +59,7 @@ open "target/Savit Offline.app"
 ```
 
 For development details, see the [Reader minimap sample](fixtures/reader-minimap.md), [meeting recorder helper](native/meeting-recorder/README.md), [recording demo fixtures](fixtures/recording-card/README.md), and [vendored Rune notes](vendor/README.md).
+
+## License
+
+Savit Offline is released under the [MIT License](LICENSE). Third-party components are covered by their respective license notices.
