@@ -1,6 +1,8 @@
 # Savit Offline
 
-Savit Offline is a native Mac app built with [Rune](https://github.com/anomalyco/rune) for saving articles, documents, and meeting recordings in one searchable library. Highlight passages and add notes in the Reader, then find and revisit what you’ve saved even when you’re offline. On supported Macs, on-device models can transcribe meetings and generate insights. Your library stays on your Mac, and no Savit account is required.
+Savit Offline is the standalone Mac edition of Savit, our web and mobile app for saving articles, documents, and meeting recordings in one searchable library. It’s built with [Rune](https://github.com/anomalyco/rune) for power users and tinkerers who want to keep their library on their Mac. Highlight passages, add notes in the Reader, and find and revisit saved content offline. On supported Macs, on-device models can transcribe meetings and generate insights. No Savit account is required.
+
+We chose the standalone Mac edition as the starting point for open-sourcing Savit. Publishing the full web and mobile codebase would first require separating account management and cloud services from the rest of the app.
 
 ![Savit Offline in Dark Mode showing saved articles, transcripts, notes, and recordings in the Gallery](docs/screenshots/gallery-dark.png)
 
