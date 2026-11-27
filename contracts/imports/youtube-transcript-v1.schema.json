@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Savit YouTube transcript import result v1",
+  "description": "Normalized result of submitting or polling a transcript. The importer owns job persistence and publishes ready text through its existing library path.",
+  "type": "object",
+  "required": ["formatVersion", "status"],
+  "properties": {
+    "formatVersion": {"const": 1}
+  },
+  "oneOf": [
+    {
+      "required": ["text"],
+      "properties": {"status": {"const": "ready"}, "text": {"type": "string", "minLength": 1}}
+    },
+    {
+      "required": ["jobId"],
+      "properties": {"status": {"const": "pending"}, "jobId": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[A-Za-z0-9_-]+$"}}
+    },
+    {
+      "required": ["code"],
+      "properties": {
+        "status": {"const": "failed"},
+        "code": {"enum": ["invalid_key", "rate_limited", "job_expired", "job_failed", "invalid_job", "provider_error", "invalid_response", "empty_transcript"]}
+      }
+    }
+  ],
+  "unevaluatedProperties": false
+}

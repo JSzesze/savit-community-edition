@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>CFBundleName</key><string>Savit Meeting Recorder</string>
+  <key>CFBundleIdentifier</key><string>now.savit.offline.recorder</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>NSMicrophoneUsageDescription</key><string>Savit records your microphone for meeting recordings and live transcripts.</string>
+  <key>NSScreenCaptureUsageDescription</key><string>Savit captures Mac audio so meeting recordings include other participants. Screen images are not saved.</string>
+</dict></plist>

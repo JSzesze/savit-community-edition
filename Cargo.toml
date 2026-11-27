@@ -1,0 +1,55 @@
+[package]
+name = "savit-offline"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "savit_desktop"
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "9bdde7d04f7cd988f284a275b179072dabb0b7e8", default-features = false, features = ["accessibility", "embedded-fonts", "metal-backend", "svg"] }
+rune-mac = { git = "https://github.com/anomalyco/rune", rev = "9bdde7d04f7cd988f284a275b179072dabb0b7e8" }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "9bdde7d04f7cd988f284a275b179072dabb0b7e8", features = ["markdown"] }
+rune-fx = { git = "https://github.com/anomalyco/rune", rev = "9bdde7d04f7cd988f284a275b179072dabb0b7e8" }
+wgpu = { version = "30", default-features = false, features = ["std", "parking_lot", "metal", "wgsl"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "ico"] }
+resvg = { version = "0.45.1", default-features = false }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+base64 = "0.22.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+pulldown-cmark = { version = "0.13.6", default-features = false }
+security-framework = "3"
+webbrowser = "1"
+rusqlite = { version = "0.40.2", features = ["bundled"] }
+sha2 = "0.11.1"
+fs2 = "0.4.3"
+tempfile = "3.27.0"
+libc = "0.2"
+scraper = { version = "0.29", default-features = false }
+roxmltree = "0.21.2"
+zip = { version = "9.8.2", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.5"
+objc2 = "0.5"
+objc2-app-kit = { version = "0.2.2", features = ["NSEvent", "NSResponder", "NSView", "NSWindow", "block2", "objc2-quartz-core"] }
+objc2-foundation = { version = "0.2.2", features = ["NSBundle", "NSGeometry", "NSError", "NSObject", "NSString", "NSURL", "NSURLRequest"] }
+objc2-quartz-core = { version = "0.2.2", features = ["CALayer"] }
+objc2-web-kit = { version = "0.2.2", features = ["WKFrameInfo", "WKNavigation", "WKNavigationAction", "WKNavigationDelegate", "WKWebView", "WKWebViewConfiguration", "WKWebsiteDataStore", "block2", "objc2-app-kit"] }
+raw-window-handle = "0.6"
+
+[profile.dev]
+debug = 0
+
+# Rune requires its platform/IME and shaping fixes in consumers too.
+[patch.crates-io]
+winit = { git = "https://github.com/anomalyco/rune", rev = "9bdde7d04f7cd988f284a275b179072dabb0b7e8" }
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "9bdde7d04f7cd988f284a275b179072dabb0b7e8" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "9bdde7d04f7cd988f284a275b179072dabb0b7e8" }
+
+# Pinned upstream Rune plus the text-range anchor / link hover extension.
+[patch."https://github.com/anomalyco/rune"]
+rune = { path = "vendor/rune" }
+rune-kit = { path = "vendor/rune-kit" }

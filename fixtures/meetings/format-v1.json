@@ -1,0 +1,72 @@
+{
+  "transcript": {
+    "formatVersion": 1,
+    "text": "Ship Thursday. Dev will send the link.",
+    "turns": [
+      {"id":"turn-1","speaker":"Lee","start":1.25,"end":3.5,"text":"Ship Thursday."},
+      {"id":"turn-2","speaker":"Dev","start":4.0,"end":6.75,"text":"I’ll send the link."}
+    ],
+    "complete": true
+  },
+  "snapshot": {
+    "formatVersion": 1,
+    "turns": [
+      {"id":"turn-1","speaker":"Lee","start":1.25,"end":3.5,"text":"Ship Thursday."},
+      {"id":"turn-2","speaker":"Dev","start":4.0,"end":6.75,"text":"I’ll send the link."}
+    ],
+    "complete": true,
+    "liveNote": {
+      "sections": [
+        {"id":"local-chunk-turn-1-decision-0","heading":"Launch","paragraphs":[
+          {"id":"p1","text":"The team agreed to ship Thursday.","title":"Ship Thursday","type":"decision","source_ids":["turn-1"],"annotation":{"kind":"decision","why":"The date is agreed."}}
+        ]},
+        {"id":"cloud-owner","heading":"Follow-up","paragraphs":[
+          {"id":"p2","text":"Dev will send the link.","title":"Send the link","type":"action","source_ids":["turn-2"],"annotation":null}
+        ]}
+      ]
+    },
+    "finalNote": {
+      "sections": [
+        {"id":"local-chunk-turn-1-decision-0","heading":"Launch decision","paragraphs":[
+          {"id":"final-p1","text":"Thursday is the release date.","source_ids":["turn-1"],"annotation":null}
+        ]}
+      ]
+    }
+  },
+  "reordered": {
+    "sections": [
+      {"id":"untrusted-model-id","heading":"Send release link","paragraphs":[
+        {"id":"changed-p2","text":"Dev owns link distribution.","source_ids":["turn-2"],"annotation":null}
+      ]},
+      {"heading":"Thursday release","paragraphs":[
+        {"id":"p1","text":"Release on Thursday.","source_ids":["turn-1"],"annotation":null}
+      ]},
+      {"heading":"Another launch detail","paragraphs":[
+        {"id":"p3","text":"Thursday was confirmed.","source_ids":["turn-1"],"annotation":null}
+      ]}
+    ]
+  },
+  "reorderedIds": ["cloud-owner","local-chunk-turn-1-decision-0","section-1ca3e910"],
+  "merged": {
+    "sections": [
+      {"heading":"Release plan","paragraphs":[
+        {"id":"p1","text":"Release on Thursday and send the link.","source_ids":["turn-1","turn-2"],"annotation":null}
+      ]}
+    ]
+  },
+  "mergedIds": ["local-chunk-turn-1-decision-0"],
+  "backfill": {
+    "sections": [
+      {"id":"section-f5e8f638","heading":"Existing reference","paragraphs":[
+        {"id":"p4","text":"Keep the existing ID.","source_ids":["turn-2"],"annotation":null}
+      ]},
+      {"heading":"Unicode evidence","paragraphs":[
+        {"id":"p5","text":"Backfill this section.","source_ids":["e-\ue000","e-🚀"],"annotation":null}
+      ]},
+      {"id":"section-f5e8f638","heading":"Collision","paragraphs":[
+        {"id":"p6","text":"Allocate a distinct ID.","source_ids":["e-🚀","e-\ue000"],"annotation":null}
+      ]}
+    ]
+  },
+  "backfillIds": ["section-f5e8f638","section-f5e8f638-2","section-f5e8f638-3"]
+}

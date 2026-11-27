@@ -1,0 +1,11 @@
+{
+  "requestId": "article-identity-request",
+  "url": "https://example.org/field-notes",
+  "workspace": "fieldwork",
+  "editedTitle": "My field notes",
+  "tags": ["Fieldwork", "Reference"],
+  "notes": "Keep the original field notes for the next visit.",
+  "extractedTitle": "The published guide",
+  "body": "🌿 Field notes\n\nThe juniper grove is north of the river.",
+  "quote": "juniper grove"
+}

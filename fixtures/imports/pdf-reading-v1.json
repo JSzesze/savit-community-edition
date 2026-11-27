@@ -1,0 +1,97 @@
+[
+  {
+    "name": "embedded text",
+    "pages": [
+      "Field notes.",
+      "Transfer complete."
+    ],
+    "nativeOcr": [],
+    "expected": {
+      "formatVersion": 1,
+      "pageCount": 2,
+      "text": "Field notes.\n\nTransfer complete.",
+      "pageStarts": [
+        {
+          "page": 1,
+          "start": 0
+        },
+        {
+          "page": 2,
+          "start": 14
+        }
+      ],
+      "coverage": "complete"
+    }
+  },
+  {
+    "name": "scanned pages",
+    "pages": [
+      "JUNIPER PROTOCOL.",
+      "Calibration equipment."
+    ],
+    "nativeOcr": [
+      0,
+      1
+    ],
+    "expected": {
+      "formatVersion": 1,
+      "pageCount": 2,
+      "text": "JUNIPER PROTOCOL.\n\nCalibration equipment.",
+      "pageStarts": [
+        {
+          "page": 1,
+          "start": 0
+        },
+        {
+          "page": 2,
+          "start": 19
+        }
+      ],
+      "coverage": "complete"
+    }
+  },
+  {
+    "name": "mixed with an unreadable page",
+    "pages": [
+      "🗺 Field notes.",
+      "",
+      "JUNIPER PROTOCOL."
+    ],
+    "nativeOcr": [
+      1,
+      2
+    ],
+    "expected": {
+      "formatVersion": 1,
+      "pageCount": 3,
+      "text": "🗺 Field notes.\n\nJUNIPER PROTOCOL.",
+      "pageStarts": [
+        {
+          "page": 1,
+          "start": 0
+        },
+        {
+          "page": 3,
+          "start": 17
+        }
+      ],
+      "coverage": "partial"
+    }
+  },
+  {
+    "name": "no readable text",
+    "pages": [
+      ""
+    ],
+    "nativeOcr": [
+      0
+    ],
+    "expected": {
+      "formatVersion": 1,
+      "pageCount": 1,
+      "text": "",
+      "pageStarts": [],
+      "coverage": "unreadable"
+    }
+  }
+]

@@ -1,0 +1,1 @@
+Pinned from anomalyco/rune revision 9bdde7d04f7cd988f284a275b179072dabb0b7e8. Production source retained; workspace manifest dependencies point to that same revision. Local extension: markdown::selection_source_range maps native selection UTF-8 ranges to original Markdown bytes. The source maps are the same ones used for native highlight painting.

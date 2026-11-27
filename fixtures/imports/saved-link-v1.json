@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Marked.dev saved link",
+    "url": "https://marked.dev/explore?q=select",
+    "html": "<head><meta property=\"og:title\" content=\"Marked.dev Explore\"><meta name=\"description\" content=\"Explore design references.\"><meta property=\"og:image\" content=\"/cards/explore.png\"></head>",
+    "title": "Marked.dev Explore",
+    "description": "Explore design references.",
+    "coverUrl": "https://marked.dev/cards/explore.png"
+  },
+  {
+    "name": "readable article",
+    "url": "https://example.org/field-guide",
+    "html": "<head><title>Field guide</title><meta property=\"og:description\" content=\"Guide to the juniper grove.\"></head>",
+    "title": "Field guide",
+    "description": "Guide to the juniper grove.",
+    "article": {"title":"Field guide","markdown":"The juniper grove is north of the river."}
+  },
+  {
+    "name": "unextractable article",
+    "url": "https://example.org/members",
+    "html": "<head><title>Members only</title><meta name=\"description\" content=\"Open the original to sign in.\"></head>",
+    "title": "Members only",
+    "description": "Open the original to sign in.",
+    "article": {"title":"Members only","markdown":"A preview of the full article.","contentStatus":"preview"}
+  }
+]

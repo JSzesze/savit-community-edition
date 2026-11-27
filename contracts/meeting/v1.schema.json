@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Savit meeting results v1",
+  "description": "Published desktop and Convex results. Times are in seconds. source_ids refer to transcript turn IDs. Section IDs identify reader annotations across revisions. Job checkpoints and provider responses use separate formats.",
+  "if": {"required": ["text"]},
+  "then": {"$ref": "#/$defs/transcript"},
+  "else": {
+    "if": {"anyOf": [{"required": ["turns"]}, {"required": ["complete"]}]},
+    "then": {"$ref": "#/$defs/analysis"},
+    "else": {"$ref": "#/$defs/notes"}
+  },
+  "$defs": {
+    "turn": {
+      "type": "object",
+      "required": ["id", "speaker", "start", "end", "text"],
+      "properties": {
+        "id": {"type": "string"},
+        "speaker": {"type": "string"},
+        "start": {"type": "number", "minimum": 0},
+        "end": {"type": "number", "minimum": 0},
+        "text": {"type": "string"}
+      }
+    },
+    "note": {
+      "type": "object",
+      "required": ["sections"],
+      "properties": {
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["heading", "paragraphs"],
+            "properties": {
+              "id": {"type": "string"},
+              "heading": {"type": "string"},
+              "paragraphs": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["id", "text", "source_ids", "annotation"],
+                  "properties": {
+                    "id": {"type": "string"},
+                    "text": {"type": "string"},
+                    "title": {"type": "string"},
+                    "type": {"enum": ["key_point", "decision", "action", "question"]},
+                    "source_ids": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+                    "annotation": {
+                      "type": ["object", "null"],
+                      "required": ["kind", "why"],
+                      "properties": {"kind": {"type": "string"}, "why": {"type": "string"}}
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "transcript": {
+      "type": "object",
+      "required": ["formatVersion", "text", "turns", "complete"],
+      "properties": {
+        "formatVersion": {"const": 1},
+        "text": {"type": "string"},
+        "turns": {"type": "array", "items": {"$ref": "#/$defs/turn"}},
+        "complete": {"type": "boolean"}
+      }
+    },
+    "notes": {
+      "type": "object",
+      "required": ["formatVersion", "liveNote", "finalNote"],
+      "properties": {
+        "formatVersion": {"const": 1},
+        "liveNote": {"anyOf": [{"$ref": "#/$defs/note"}, {"type": "null"}]},
+        "finalNote": {"anyOf": [{"$ref": "#/$defs/note"}, {"type": "null"}]}
+      }
+    },
+    "analysis": {
+      "allOf": [
+        {"$ref": "#/$defs/notes"},
+        {
+          "type": "object",
+          "required": ["turns", "complete"],
+          "properties": {
+            "turns": {"type": "array", "items": {"$ref": "#/$defs/turn"}},
+            "complete": {"type": "boolean"}
+          }
+        }
+      ]
+    }
+  }
+}

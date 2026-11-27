@@ -1,0 +1,148 @@
+{
+  "title": "Lantern design call",
+  "topics": [
+    {
+      "title": "Lantern onboarding",
+      "first_line": 0,
+      "notes": [
+        {
+          "kind": "Decision",
+          "text": "Lantern-only first room; mirrors wait until room three",
+          "owner": null,
+          "lines": [
+            4,
+            5,
+            10
+          ]
+        },
+        {
+          "kind": "Action",
+          "text": "Rebuild the first room and send Friday's playtest build",
+          "owner": "You",
+          "lines": [
+            11
+          ]
+        },
+        {
+          "kind": "Question",
+          "text": "Do co-op players share one lantern? Test both on Friday",
+          "owner": null,
+          "lines": [
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "id": 1
+    },
+    {
+      "title": "Lobby host migration",
+      "first_line": 19,
+      "notes": [
+        {
+          "kind": "Decision",
+          "text": "Snapshot only quantized mirror angles and lantern positions",
+          "owner": null,
+          "lines": [
+            25,
+            26,
+            29,
+            30,
+            31
+          ]
+        },
+        {
+          "kind": "Action",
+          "text": "Rewrite the host snapshot, about three days",
+          "owner": "Them",
+          "lines": [
+            32,
+            33
+          ]
+        },
+        {
+          "kind": "Action",
+          "text": "Soak test that kills the host every two minutes",
+          "owner": "You",
+          "lines": [
+            33
+          ]
+        }
+      ],
+      "id": 2
+    },
+    {
+      "title": "Cave lighting performance",
+      "first_line": 39,
+      "notes": [
+        {
+          "kind": "Point",
+          "text": "Steam Deck drops to 22 fps in the big cave",
+          "owner": null,
+          "lines": [
+            41,
+            42
+          ]
+        },
+        {
+          "kind": "Decision",
+          "text": "World lights skip fog on low; bake all static light",
+          "owner": null,
+          "lines": [
+            45,
+            46,
+            49
+          ]
+        },
+        {
+          "kind": "Action",
+          "text": "Write the performance budget: 40 fps on Deck, 60 on PC",
+          "owner": "Them",
+          "lines": [
+            53,
+            54
+          ]
+        }
+      ],
+      "id": 3
+    },
+    {
+      "title": "Launch date and trailer",
+      "first_line": 59,
+      "notes": [
+        {
+          "kind": "Decision",
+          "text": "Launch March 26 if the soak test passes by March 5",
+          "owner": null,
+          "lines": [
+            64,
+            65,
+            66
+          ]
+        },
+        {
+          "kind": "Action",
+          "text": "Email the publisher the date and the condition",
+          "owner": "Them",
+          "lines": [
+            67,
+            68
+          ]
+        },
+        {
+          "kind": "Question",
+          "text": "Who makes the trailer, and is there a festival demo?",
+          "owner": null,
+          "lines": [
+            71,
+            74,
+            75,
+            76
+          ]
+        }
+      ],
+      "id": 4
+    }
+  ]
+}

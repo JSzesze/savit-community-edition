@@ -1,0 +1,20 @@
+[package]
+name = "rune-kit"
+version = "0.0.1"
+edition = "2024"
+license = "MIT"
+description = "Pinned Rune Kit with stable Markdown selection source ranges."
+
+[dependencies]
+rune = { git = "https://github.com/anomalyco/rune", rev = "9bdde7d04f7cd988f284a275b179072dabb0b7e8", default-features = false }
+rune-highlights = { git = "https://github.com/anomalyco/rune", rev = "9bdde7d04f7cd988f284a275b179072dabb0b7e8" }
+rune-motion = { git = "https://github.com/anomalyco/rune", rev = "9bdde7d04f7cd988f284a275b179072dabb0b7e8" }
+rune-mermaid = { git = "https://github.com/anomalyco/rune", rev = "9bdde7d04f7cd988f284a275b179072dabb0b7e8", optional = true }
+icu_normalizer = { version = "2", default-features = false, features = ["compiled_data"] }
+unicode-segmentation = "1.13"
+pulldown-cmark = { version = "0.13", default-features = false, optional = true }
+
+[features]
+markdown = ["dep:pulldown-cmark"]
+mermaid = ["markdown", "dep:rune-mermaid"]
+frame-profile = ["rune/frame-profile"]

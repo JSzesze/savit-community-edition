@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Savit PDF reading result v1",
+  "description": "One canonical searchable Reader text. Page and section starts are UTF-16 offsets into that exact text. Page numbers are 1-based physical PDF pages. Pages without retained text have no start. A capped legacy OCR response can report a lower bound for pageCount and marks its coverage partial.",
+  "type": "object",
+  "required": ["formatVersion", "text", "pageCount", "pageStarts", "sections", "coverage"],
+  "properties": {
+    "formatVersion": {"const": 1},
+    "text": {"type": "string"},
+    "pageCount": {"type": "integer", "minimum": 1},
+    "pageStarts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page", "start"],
+        "properties": {
+          "page": {"type": "integer", "minimum": 1},
+          "start": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["page", "start", "title", "outline"],
+        "properties": {
+          "page": {"type": "integer", "minimum": 1},
+          "start": {"type": "integer", "minimum": 0},
+          "title": {"type": "string"},
+          "outline": {"type": "boolean"}
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "required": ["kind", "pagesProcessed", "pagesOcr"],
+      "properties": {
+        "kind": {"enum": ["complete", "partial", "unreadable"]},
+        "reason": {"type": "string"},
+        "pagesProcessed": {"type": "integer", "minimum": 0},
+        "pagesOcr": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

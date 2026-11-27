@@ -1,0 +1,111 @@
+[
+  {
+    "name": "immediate plain text",
+    "httpStatus": 200,
+    "body": {"content": "  Welcome back.\n\nThe observatory opens Thursday.  ", "lang": "en"},
+    "expected": {"formatVersion": 1, "status": "ready", "text": "Welcome back.\n\nThe observatory opens Thursday."}
+  },
+  {
+    "name": "immediate segment array",
+    "httpStatus": 200,
+    "body": {"content": [{"text": " Welcome back ", "offset": 0, "duration": 800}, {"text": ""}, {"text": "to the observatory.", "offset": 800, "duration": 1400}]},
+    "expected": {"formatVersion": 1, "status": "ready", "text": "Welcome back to the observatory."}
+  },
+  {
+    "name": "legacy result containing text",
+    "httpStatus": 200,
+    "body": {"result": {"text": "  Bonjour, l’observatoire.  "}},
+    "expected": {"formatVersion": 1, "status": "ready", "text": "Bonjour, l’observatoire."}
+  },
+  {
+    "name": "submission queued",
+    "httpStatus": 202,
+    "body": {"jobId": "supadata_abc-42"},
+    "expected": {"formatVersion": 1, "status": "pending", "jobId": "supadata_abc-42"}
+  },
+  {
+    "name": "queued poll",
+    "httpStatus": 200,
+    "jobId": "supadata_abc-42",
+    "body": {"status": "queued"},
+    "expected": {"formatVersion": 1, "status": "pending", "jobId": "supadata_abc-42"}
+  },
+  {
+    "name": "active poll with provisional content",
+    "httpStatus": 200,
+    "jobId": "supadata_abc-42",
+    "body": {"status": "active", "content": "provisional"},
+    "expected": {"formatVersion": 1, "status": "pending", "jobId": "supadata_abc-42"}
+  },
+  {
+    "name": "completed poll with nested segment array",
+    "httpStatus": 200,
+    "jobId": "supadata_abc-42",
+    "body": {"status": "completed", "content": "old preview", "result": {"content": [{"text": "Welcome back"}, {"content": "to the observatory."}]}},
+    "expected": {"formatVersion": 1, "status": "ready", "text": "Welcome back to the observatory."}
+  },
+  {
+    "name": "completed poll with top-level text",
+    "httpStatus": 200,
+    "jobId": "supadata_abc-42",
+    "body": {"status": "completed", "content": "  Top-level text.  "},
+    "expected": {"formatVersion": 1, "status": "ready", "text": "Top-level text."}
+  },
+  {
+    "name": "poll attempts to change job identity",
+    "httpStatus": 202,
+    "jobId": "supadata_abc-42",
+    "body": {"jobId": "different-job"},
+    "expected": {"formatVersion": 1, "status": "failed", "code": "invalid_response"}
+  },
+  {
+    "name": "missing speech",
+    "httpStatus": 200,
+    "body": {"content": []},
+    "expected": {"formatVersion": 1, "status": "failed", "code": "empty_transcript"}
+  },
+  {
+    "name": "malformed text",
+    "httpStatus": 200,
+    "body": {"content": "invalid\u0000text"},
+    "expected": {"formatVersion": 1, "status": "failed", "code": "invalid_response"}
+  },
+  {
+    "name": "unusable job ID",
+    "httpStatus": 202,
+    "body": {"jobId": "../bad"},
+    "expected": {"formatVersion": 1, "status": "failed", "code": "invalid_job"}
+  },
+  {
+    "name": "expired job",
+    "httpStatus": 404,
+    "jobId": "supadata_abc-42",
+    "body": null,
+    "expected": {"formatVersion": 1, "status": "failed", "code": "job_expired"}
+  },
+  {
+    "name": "terminal provider failure",
+    "httpStatus": 200,
+    "jobId": "supadata_abc-42",
+    "body": {"status": "failed", "error": {"message": "Provider details"}},
+    "expected": {"formatVersion": 1, "status": "failed", "code": "job_failed"}
+  },
+  {
+    "name": "rate limited",
+    "httpStatus": 429,
+    "body": null,
+    "expected": {"formatVersion": 1, "status": "failed", "code": "rate_limited"}
+  },
+  {
+    "name": "key rejected",
+    "httpStatus": 403,
+    "body": {"error": "invalid-api-key"},
+    "expected": {"formatVersion": 1, "status": "failed", "code": "invalid_key"}
+  },
+  {
+    "name": "video unavailable before submission",
+    "httpStatus": 404,
+    "body": null,
+    "expected": {"formatVersion": 1, "status": "failed", "code": "provider_error"}
+  }
+]
