@@ -1,9 +1,11 @@
 # rune
 
+> This copy documents the [upstream Rune workspace](https://github.com/anomalyco/rune/tree/9bdde7d04f7cd988f284a275b179072dabb0b7e8) at the revision used by Savit Offline. Run the Rune examples and workspace commands from an upstream checkout.
+
 Rune's core crate: views, layout, animation, rendering, text and the native shell.
 `examples/settings` draws a small Settings window entirely with Rune's own code.
 
-![dark](../../demo/settings-dark.png)
+![dark](https://raw.githubusercontent.com/anomalyco/rune/9bdde7d04f7cd988f284a275b179072dabb0b7e8/demo/settings-dark.png)
 
 ## What exists
 
@@ -149,7 +151,7 @@ Rune's core crate: views, layout, animation, rendering, text and the native shel
   atlas recycles a two-page steady ping-pong pool across frames without zeroing 4 MiB buffers,
   spills to overflow pages when a single frame exceeds one page, and never caches an allocation
   failure as an empty glyph. Colors share the same atlas masks.
-  The [CoreText comparison and phase sweep](../../research/23-text-quality.md) measure weight,
+  The [CoreText comparison and phase sweep](https://github.com/anomalyco/rune/blob/9bdde7d04f7cd988f284a275b179072dabb0b7e8/research/23-text-quality.md) measure weight,
   structural similarity and motion brightness variation at 1×/2×.
 - **Input**: hit-testing on presented rects, pointer capture, hover and press overlays, press on
   release inside the element, and drags with a per-gesture scratch value.
@@ -335,7 +337,7 @@ policy changes are applied in the same mutation phase.
 
 ### Rich text, scrolling and app hooks
 
-![session](../../demo/opencode/session-bottom.png)
+![session](https://raw.githubusercontent.com/anomalyco/rune/9bdde7d04f7cd988f284a275b179072dabb0b7e8/demo/opencode/session-bottom.png)
 
 - **Rich text** (`rich(text, spans)`): per-range weight, colour, family, background and underline
   (`Span`), wrapping with absolute line height and letter spacing, `.truncate()` with an ellipsis, and
@@ -385,7 +387,7 @@ policy changes are applied in the same mutation phase.
   sticky content draw live rather than reusing a raster at a stale offset.
   `tx.scroll_into_view(key)` clears headers stuck at the edge it reveals to, and
   `El::anchored(key, ..)` follows a sticky target's drawn rect. See
-  `cargo run -p rune --example sticky` ([still](../../demo/sticky-headers.png)).
+  `cargo run -p rune --example sticky` ([still](https://github.com/anomalyco/rune/blob/9bdde7d04f7cd988f284a275b179072dabb0b7e8/demo/sticky-headers.png)).
 - **Horizontal scrolling** (`.scroll_x()`, `.scroll_xy()`): a filmstrip, a wide code block or table,
   a tab strip that overflows. The content (the first child) takes its natural width, unwrapped, and
   at least the viewport's, unless it sets a width other than `w_full`; `.scroll_xy()` also scrolls
@@ -1026,7 +1028,7 @@ rune::App::new(spec).fit_content_height().run();
 
 ### Window chrome and shell controls (OpenCode Desktop fidelity)
 
-![sidebar](../../demo/opencode/sidebar-status.png)
+![sidebar](https://raw.githubusercontent.com/anomalyco/rune/9bdde7d04f7cd988f284a275b179072dabb0b7e8/demo/opencode/sidebar-status.png)
 
 - **`App::chrome` / `WindowSpec::chrome`** (`Chrome { full_size_content, traffic_lights, drag_regions }`, or `Chrome::DEFAULT`): on
   macOS, `full_size_content` gives a transparent titlebar with content under it, and
@@ -1248,7 +1250,7 @@ wake. Bind with `.live_opacity(&level)`, `.live_offset(&cursor)`,
 `cursor.smooth(Spring::new(0.16, 0.0))` opts a binding into rune-motion smoothing.
 Views and layout do not rerun. Rects are presentation `[x,y,w,h]` in parent points,
 so text does not rewrap and siblings do not reflow. See
-[`examples/live-values`](../../examples/live-values) for background producers,
+[`examples/live-values`](https://github.com/anomalyco/rune/tree/9bdde7d04f7cd988f284a275b179072dabb0b7e8/examples/live-values) for background producers,
 deterministic snapshots/traces, allocation gates and the rebuild comparison.
 
 The native shell samples after acquiring a drawable. This is still the main-thread
@@ -1817,7 +1819,7 @@ quits the process. Factories mix state types with `AnyWindowSpec`:
 Headless tools accept `--window KEY` and `--list-windows`, including windows added with
 `App::window`, and render the selected window with its own state. They use one virtual
 1920×1080 display, create no native windows, and export overlays as straight-alpha
-PNGs. See [`examples/overlay`](../../examples/overlay) for a normal control window,
+PNGs. See [`examples/overlay`](https://github.com/anomalyco/rune/tree/9bdde7d04f7cd988f284a275b179072dabb0b7e8/examples/overlay) for a normal control window,
 one overlay per monitor, a shared remote cursor, a stroke and hit-test toggling.
 
 Monitor enumeration is a startup snapshot. Winit platform/window-manager support
@@ -1870,7 +1872,7 @@ let scale = env.scale; // the window's device pixels per point
 let mark = cache.svg(svg_bytes, 16.0, scale);               // fits 16 pt square, crisp at 2×
 let any = cache.load_mime(bytes, "image/svg+xml", 16.0, scale); // from a data URL's MIME type
 let file = cache.file("assets/logo.svg", 48.0, scale);      // read on the worker; fetched on web
-let photo = cache.url("https://example.com/p.avif", 96.0, scale); // web: the browser fetches and decodes
+let photo = cache.url(photo_url, 96.0, scale);             // supply your image URL on the web
 ```
 
 `cache.file` treats `.svg` and `.svgz` paths (or SVG content) as vectors and decodes other
@@ -1935,7 +1937,7 @@ forbids mixing normal encoding with the raw command-buffer completed-handler esc
 hatch. Completion uses wgpu's per-submission callback/readback, serviced by a sleeping
 completion worker so the last frame reports even after the window goes idle.
 
-See [`examples/video-tiles`](../../examples/video-tiles/README.md) for the copyable
+See [`examples/video-tiles`](https://github.com/anomalyco/rune/blob/9bdde7d04f7cd988f284a275b179072dabb0b7e8/examples/video-tiles/README.md) for the copyable
 producer/view boundary, portable byte source, headless benchmark, ownership contract,
 colour defaults and current limitations.
 
@@ -2111,7 +2113,7 @@ of the primary display, centred or `inset` points from a side. Clicks pass throu
 
 ### Compositor hook (lighting and effects)
 
-![lab](../../demo/lab/flashlight.png)
+![lab](https://raw.githubusercontent.com/anomalyco/rune/9bdde7d04f7cd988f284a275b179072dabb0b7e8/demo/lab/flashlight.png)
 
 `rune::run_with(spec, compositor)` (or `App::compositor`) hands each frame to a `Compositor`
 (`compose.rs`) after `Runtime::frame` has built it; `rune::run` never builds one, so the default path

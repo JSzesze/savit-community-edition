@@ -1,10 +1,8 @@
-# Rune text-range extension
+# Vendored Rune
 
-`rune/` is the MIT-licensed Rune runtime from anomalyco/rune at
-`9bdde7d04f7cd988f284a275b179072dabb0b7e8`, matching every other Rune crate in this app.
-Cargo patches that one package so all consumers share the same runtime types.
-It is checked in to make clean checkouts and ordinary Cargo builds reproducible;
-no edits to Cargo's global checkout are required.
+Savit Offline uses [Rune](rune/README.md) and [Rune Kit](rune-kit/README.md) from the
+same [upstream revision](https://github.com/anomalyco/rune/tree/9bdde7d04f7cd988f284a275b179072dabb0b7e8)
+as its other Rune crates. The [Cargo manifest](../Cargo.toml) patches both packages to use these local copies so all consumers share the same runtime types. Each copy includes its MIT license ([Rune](rune/LICENSE), [Rune Kit](rune-kit/LICENSE)).
 
 Local changes:
 
@@ -31,7 +29,7 @@ Local changes:
 - The standalone Cargo manifest spells out upstream workspace inheritance and pins
   sibling dependencies to that same upstream revision.
 
-Application integration tests in `src/text_range_tests.rs` exercise real Unicode
+Application integration tests in [`src/text_range_tests.rs`](../src/text_range_tests.rs) exercise real Unicode
 shaping, wrapped link hit testing, normal clicks, pointer leave, and scrolling.
 Keep this extension narrow and replace the patch when upstream offers these APIs.
 

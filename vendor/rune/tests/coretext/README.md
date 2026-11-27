@@ -1,5 +1,7 @@
 # CoreText references
 
+Run the regeneration and comparison commands in the upstream Rune workspace linked in the [Rune README](../../README.md).
+
 Reference sheets for `rune::text::pixel_compare`: what CoreText draws for each case (Rune's
 glyphs and pen positions, macOS's default antialiasing and subpixel quantisation, into an
 opaque sRGB bitmap), with font smoothing on (`<pair>-<scale>x.png`, compared with
@@ -23,5 +25,5 @@ native apps draw code in), kept the same way.
 
 `Inter-Bold-subset.ttf` is Inter 4.1 Bold (SHA-256 `288316099b1e0a47…`) cut to printable
 ASCII, the em dash and curly double quotes with fontTools (`pyftsubset --no-hinting`), under the
-SIL Open Font License in `../../assets/Inter-LICENSE.txt`. Inter Regular is Rune's own
+[SIL Open Font License](../../assets/Inter-LICENSE.txt). Inter Regular is Rune's own
 `assets/Inter-Regular.ttf`.
