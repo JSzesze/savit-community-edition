@@ -25,7 +25,7 @@ Open a saved link from the Gallery, zoom into an article, and hover over a link 
 
 ![Dark Mode walkthrough showing Gallery zoom navigation, a saved link with artwork, a hover preview, and the Reader minimap moving through an article](docs/screenshots/reader-walkthrough-dark.webp)
 
-[Open the full-resolution recording (MP4, 13 seconds)](docs/screenshots/reader-walkthrough-dark.mp4)
+[Download the full-resolution recording (MP4, 13 seconds)](https://raw.githubusercontent.com/JSzesze/savit-offline/main/docs/screenshots/reader-walkthrough-dark.mp4)
 
 ## Long Form PDF Reader
 
