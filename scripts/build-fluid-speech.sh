@@ -19,7 +19,7 @@ for dependency in "$scratch"/checkouts/*; do
   if [[ ! -d "$dependency" ]]; then continue; fi
   for notice in "$dependency"/LICENSE* "$dependency"/NOTICE*; do
     if [[ -f "$notice" ]]; then
-      cp "$notice" "$target_dir/$profile/fluid-speech-licenses/$(basename "$dependency")-$(basename "$notice")"
+      /usr/bin/install -m 0644 "$notice" "$target_dir/$profile/fluid-speech-licenses/$(basename "$dependency")-$(basename "$notice")"
     fi
   done
 done
