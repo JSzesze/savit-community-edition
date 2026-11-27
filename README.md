@@ -1,14 +1,29 @@
 # Savit Offline
 
-Savit Offline is a native Mac app built with [Rune](https://github.com/anomalyco/rune). Save articles, documents, transcripts, and recordings in a searchable library on your Mac. No Savit account is required.
+Savit Offline is a native Mac app built with [Rune](https://github.com/anomalyco/rune). Keep what you find on the web, the files you work with, and the meetings you record in one searchable library on your Mac. No Savit account is required.
 
 ![Savit Offline in Dark Mode showing saved articles, transcripts, notes, and recordings in the Gallery](docs/screenshots/gallery-dark.png)
 
-## What you can do
+## What you can save and read
 
-- **Save and read.** Save a link or import the article to read later. Open PDFs, Word documents, and PowerPoint presentations in the Reader and search their extracted text.
-- **Organize and annotate.** Organize sources into workspaces, find passages in your library, and attach notes to highlights.
-- **Record meetings.** Save meeting audio on your Mac. Use an available on-device model or your own provider key for transcription and insights.
+| Source | What Savit does |
+| --- | --- |
+| **Images** | Import or paste an image. Savit keeps the original and makes text it recognizes on your Mac searchable. |
+| **Files** | Import Markdown, plain text, Word (`.docx`), and PowerPoint (`.pptx`). Read text files or preview Word and PowerPoint in the Reader. Text extraction runs locally. |
+| **Web articles** | Extract the article into a searchable reading copy you can open offline. |
+| **Web URLs** | Bookmark a page and keep its title, description, and preview image when the site provides them. |
+| **X Articles** | Import public long-form articles from X and read them in the Reader. |
+| **X Tweets** | Save an individual public tweet with its text and available author and media details. |
+| **X Threads** | Import a public thread and read the captured posts in order. |
+| **PDF files** | Keep the original PDF and search its extracted text. Savit reads embedded text and uses on-device OCR for scanned pages by default. |
+| **YouTube** | Save a searchable transcript with a personal Supadata API key. |
+| **Meeting recordings** | Record and keep audio on your Mac. Use an available on-device model or your own provider key for transcription and insights. |
+
+## Long Form PDF Reader
+
+Read a book or report as one continuous, reflowable document. Search the reading copy, jump to matching passages, and open the original PDF to see its page layout.
+
+Organize sources into workspaces and attach notes to highlights as you read.
 
 ![The Savit Offline Reader in Dark Mode with a highlighted passage and an attached note in the Notebook](docs/screenshots/reader-dark.png)
 
