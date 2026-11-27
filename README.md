@@ -19,6 +19,14 @@ Savit Offline is a native Mac app built with [Rune](https://github.com/anomalyco
 | **YouTube** | Save a searchable transcript with a personal Supadata API key. |
 | **Meeting recordings** | Record and keep audio on your Mac. Use an available on-device model or your own provider key for transcription and insights. |
 
+## Gallery and Reader walkthrough
+
+Open a saved link from the Gallery, zoom into an article, and hover over a link to see its preview. Drag the Reader minimap to move through the article, then zoom back out to the Gallery.
+
+![Dark Mode walkthrough showing Gallery zoom navigation, a saved link with artwork, a hover preview, and the Reader minimap moving through an article](docs/screenshots/reader-walkthrough-dark.webp)
+
+[Open the full-resolution recording (MP4, 13 seconds)](docs/screenshots/reader-walkthrough-dark.mp4)
+
 ## Long Form PDF Reader
 
 Read a book or report as one continuous, reflowable document. Search the reading copy, jump to matching passages, and open the original PDF to see its page layout.
@@ -27,7 +35,7 @@ Organize sources into workspaces and attach notes to highlights as you read.
 
 ![The Savit Offline Reader in Dark Mode with a highlighted passage and an attached note in the Notebook](docs/screenshots/reader-dark.png)
 
-The screenshots show a sample local library. The Webb image is credited to NASA, ESA, CSA, and STScI. [Image credits](https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/)
+The screenshots and walkthrough show a sample local library. The Webb image is credited to NASA, ESA, CSA, and STScI. [Image credits](https://science.nasa.gov/asset/webb/pillars-of-creation-nircam-image/)
 
 ## Local processing and provider keys
 
